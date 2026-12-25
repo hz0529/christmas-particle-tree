@@ -1,0 +1,47 @@
+@font-face{font-family:WinterScript;src:url('assets/GreatVibes-Regular.ttf') format('truetype');font-display:swap}
+:root{color-scheme:dark;--ivory:#f6ebc9;--muted:#ccdae6;--gold:#d8bb7d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061020}
+body{font-family:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif;color:var(--ivory);touch-action:manipulation}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #f6e3ac;outline-offset:6px}
+#experience{width:100%;height:100%;height:100svh;position:relative;isolation:isolate;overflow:hidden}
+#world{position:absolute;inset:0;width:100%;height:100%}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 36%,#0107145c 100%);z-index:1}
+.intro{position:absolute;inset:45% 5% auto;text-align:center;z-index:4;transition:opacity 1.2s,transform 1.6s;display:flex;flex-direction:column;align-items:center}
+.eyebrow{font:10px/1.5 system-ui,sans-serif;letter-spacing:.34em;opacity:.62;margin-bottom:12px}
+h1{font-family:WinterScript,"Snell Roundhand","Segoe Script",cursive;font-weight:400;font-size:clamp(64px,7.2vw,112px);line-height:1.08;margin:0;text-shadow:0 0 28px #f5d58a70,0 2px 5px #0008;max-width:100%;overflow-wrap:anywhere}
+.intro-note{font-size:clamp(16px,1.9vw,25px);letter-spacing:.29em;color:#f1f4fa;margin:18px 0 36px;text-shadow:0 3px 12px #001020}
+.gift-button{display:flex;gap:12px;justify-content:center;align-items:center;min-width:218px;padding:16px 31px;border:1px solid #d8c594a6;border-radius:60px;background:linear-gradient(180deg,#35536dba,#10253bdb);box-shadow:inset 0 0 15px #e7d1971a,0 0 26px #f5d58a36;color:#fff1ca;letter-spacing:.22em;font-size:18px;transition:transform .3s,box-shadow .3s}
+.gift-button:hover{transform:translateY(-3px);box-shadow:inset 0 0 20px #e7d19720,0 0 38px #f5d58a66}
+.gift-button svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.entry-hint{font:11px system-ui,sans-serif;letter-spacing:.2em;margin-top:18px;color:#dbe7ef9e}
+body.opened .intro{opacity:0;transform:translateY(-24px);pointer-events:none}
+.greeting{position:absolute;left:6%;top:31%;width:38%;z-index:3;opacity:0;transform:translateY(16px);transition:opacity 2.6s,transform 2.6s;pointer-events:none;text-align:center;text-shadow:0 0 24px #f3d99c50,0 3px 18px #000}
+.greeting.visible{opacity:1;transform:translateY(0)}
+.greeting-eyebrow{font:9px system-ui,sans-serif;letter-spacing:.29em;opacity:.65;margin-bottom:22px}
+.greeting h2{font:400 clamp(42px,5.5vw,86px)/1.15 WinterScript,"Snell Roundhand","Segoe Script",cursive;margin:0 0 12px;white-space:nowrap}
+.dear{font:400 clamp(29px,3.7vw,56px)/1.35 WinterScript,"Snell Roundhand","Segoe Script",cursive;margin:0;overflow-wrap:anywhere}
+.blessing{color:#e0e9efc9;font-size:clamp(12px,1.1vw,16px);letter-spacing:.12em;line-height:2.1;margin-top:30px}
+.controls{position:absolute;z-index:8;right:max(22px,env(safe-area-inset-right));top:max(22px,env(safe-area-inset-top));display:flex;gap:12px}
+.icon-button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #d7dcdf59;background:#10203966;color:#e8debe;backdrop-filter:blur(8px);transition:background .3s,opacity .5s;opacity:.8}
+.icon-button:hover{opacity:1;background:#35536d99}.icon-button svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sound-on{display:none}.playing .sound-on{display:block}.playing .sound-off{display:none}
+.replay{opacity:0;pointer-events:none}body.finished .replay{opacity:.8;pointer-events:auto}
+.share-button{position:absolute;z-index:6;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid #decda25e;border-radius:40px;background:#0a1c30a1;color:#eadfc2c9;font-size:12px;letter-spacing:.13em;opacity:0;pointer-events:none;transition:opacity 1s;backdrop-filter:blur(10px)}
+.share-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}body.finished .share-button{opacity:.85;pointer-events:auto}
+.ornament{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;background:#041020;overflow:hidden;will-change:opacity}
+.ornament img{width:100%;height:100%;object-fit:cover;object-position:63% 52%;transform:scale(1.08);filter:brightness(.9)}
+.ornament::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 64% 48%,transparent 20%,#030c1555 90%)}
+.ornament-glint{position:absolute;left:40%;top:76%;width:5px;height:5px;background:#fff6d0;box-shadow:0 0 16px 7px #f3df9f77;border-radius:100%}
+.toast{position:absolute;z-index:10;left:50%;bottom:25px;transform:translate(-50%,10px);opacity:0;max-width:90%;padding:11px 18px;border:1px solid #e8d49b44;border-radius:24px;background:#0b1b2bea;backdrop-filter:blur(10px);font:12px/1.6 system-ui,sans-serif;letter-spacing:.06em;pointer-events:none;transition:opacity .3s,transform .3s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.noscript{position:absolute;z-index:20;top:45%;width:100%;text-align:center}
+.long-name h1{font-size:clamp(42px,5.5vw,82px)}.long-name .dear{font-size:clamp(24px,2.8vw,42px)}
+@media(max-aspect-ratio:4/5){
+ .intro{inset:42% 7% auto}.eyebrow{font-size:8px;letter-spacing:.19em;margin-bottom:18px}h1{font-size:clamp(58px,17vw,88px)}
+ .intro-note{font-size:15px;letter-spacing:.17em;margin:21px 0 34px}.gift-button{font-size:16px;min-width:202px;padding:15px 27px}.entry-hint{font-size:10px}
+ .controls{right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));gap:9px}.icon-button{width:39px;height:39px}
+ .greeting{top:auto;left:5%;bottom:8.5%;width:90%}.greeting-eyebrow{display:none}.greeting h2{font-size:clamp(40px,12vw,61px);margin-bottom:6px}.dear{font-size:clamp(27px,8vw,40px)}.blessing{font-size:11px;line-height:1.9;margin:15px 0 0}
+ .share-button{font-size:10px;right:50%;transform:translateX(50%);bottom:max(15px,env(safe-area-inset-bottom));padding:8px 16px;white-space:nowrap}.long-name h1{font-size:11vw}.long-name .dear{font-size:6vw}
+ .ornament img{width:170%;max-width:none;transform:translateX(-30%);object-position:60% 50%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.intro,.greeting{transition-duration:.6s}.gift-button:hover{transform:none}}
