@@ -186,25 +186,32 @@
       else point(xx,yy,p.size,a,p.gold?'#f3d9a4':'#e8f4ff');
     }
     ribbon(t,l,form);
-    particleTrunk(t,l,form,dim,bloom);
+    particleTrunk(t,l);
     const tipAlpha=smooth((t-4.3)/1.2)*(1-smooth((t-15.6)/.8));if(tipAlpha>0){const yy=l.base-l.height-14;star(l.cx,yy,portrait?14:21,tipAlpha);star(l.cx,yy,portrait?9:13,tipAlpha*.55,'#fcf2d2');}
     heartBloom(t,l,bloom);
     // The reflection uses the same tree points, with a gently rippling horizontal offset.
     ctx.globalAlpha=.16*form;for(let i=0;i<particles.length;i+=14){const p=particles[i],q=project(p,l,t),yy=l.base+(l.base-q.y)*.25;if(yy>H)continue;point(q.x+Math.sin(yy*.33+t)*4,yy,p.size*1.5,.13*form,p.gold?'#ead19d':'#b4d5ee');}
     ctx.restore();
   }
-  function particleTrunk(t,l,form,dim,bloom){
-    const light=form*(.45+.55*Math.max(dim,bloom)),height=l.height*.088,width=l.height*.029;
+  const trunkArrival=16.8+4.6;
+  function trunkReveal(t){return smooth((t-trunkArrival)/1.25);}
+  function particleTrunk(t,l){
+    const reveal=trunkReveal(t);if(reveal<=0)return;
+    const height=l.height*.088,width=l.height*.05;
     ctx.save();ctx.globalCompositeOperation='lighter';
-    ctx.globalAlpha=light*.65;
+    ctx.globalAlpha=reveal*.56;
     ctx.drawImage(trunkTexture,l.cx-width*1.4,l.base-height*.95,width*2.8,height*1.3);
-    for(let i=0;i<230;i++){
-      const u=((i*.61803398875)%1),a=i*2.399963,rad=Math.sqrt((i*.754877666)%1);
-      const fringe=i%5===0,spread=width*(fringe?.85:.42),edge=Math.sin(Math.PI*(.045+u*.91));
-      const x=l.cx+Math.cos(a)*rad*spread*(.55+.45*edge)+Math.sin(t*.7+i)*width*.035;
-      const y=l.base-height*.77+u*height+Math.sin(t*.8+i*.31)*height*.009;
-      const alpha=light*(fringe?.23:.65)*(.55+.45*edge)*(.78+.22*Math.sin(t*1.4+i)**2);
-      const size=Math.max(.36,l.height*(.0007+(i%4)*.00019));
+    for(let i=0;i<340;i++){
+      const hash=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
+      const u=hash(i+1),a=hash(i+417)*TAU,rad=Math.sqrt(hash(i+831));
+      const settle=smooth((t-trunkArrival-u*.32)/.93),fringe=i%6===0;
+      const taper=.65+.4*u+Math.sin(u*12)*.045,spread=width*(fringe?.68:.44)*taper;
+      const center=Math.sin(u*4.4)*width*.055;
+      const x=l.cx+center+Math.cos(a)*rad*spread+Math.cos(a)*(1-settle)*width*.7;
+      const y=l.base-height*.77+u*height+(1-settle)*height*.15;
+      const edge=Math.sin(Math.PI*(.06+u*.87));
+      const alpha=settle*(fringe?.21:.64)*(.6+.4*edge)*(.84+.16*Math.sin(t*1.3+i)**2);
+      const size=Math.max(.38,l.height*(.00072+hash(i+1211)*.0006));
       point(x,y,size,alpha,i%4?'#e9c885':'#fff0ce');
       if(i%7===0)glow(x,y,size*.9,alpha*.65,true);
     }
@@ -362,6 +369,6 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=performance.now();else if(hiddenAt){const delta=performance.now()-hiddenAt;startTime+=delta;idleTime+=delta;lastFrame=performance.now();hiddenAt=0;}});
   addEventListener('resize',resize,{passive:true});resize();
   if(preview&&previewTime>0){started=true;startTime=performance.now()-previewTime*1000;document.body.classList.add('opened');intro.setAttribute('aria-hidden','true');openButton.disabled=true;}
-  window.winterGift=Object.freeze({recipient,get started(){return started;},get time(){return elapsed;},get particleCount(){return particles.length;},get shot(){return currentCamera?{amount:currentCamera.amount,x:currentCamera.x,y:currentCamera.y,w:currentCamera.w,h:currentCamera.h}:null;}});
+  window.winterGift=Object.freeze({recipient,get started(){return started;},get time(){return elapsed;},get particleCount(){return particles.length;},get trunkProgress(){return started?trunkReveal(elapsed):0;},get shot(){return currentCamera?{amount:currentCamera.amount,x:currentCamera.x,y:currentCamera.y,w:currentCamera.w,h:currentCamera.h}:null;}});
   requestAnimationFrame(render);
 })();
