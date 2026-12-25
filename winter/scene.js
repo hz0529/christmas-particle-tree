@@ -194,7 +194,8 @@
     ctx.restore();
   }
   const trunkArrival=16.8+4.6;
-  function trunkReveal(t){return smooth((t-trunkArrival)/1.25);}
+  function initialTrunkReveal(t){return smooth((t-1.5)/1.6)*(1-smooth((t-12.8)/1.15));}
+  function trunkReveal(t){return Math.max(initialTrunkReveal(t),smooth((t-trunkArrival)/1.25));}
   function particleTrunk(t,l){
     const reveal=trunkReveal(t);if(reveal<=0)return;
     const height=l.height*.088,width=l.height*.05;
@@ -204,7 +205,7 @@
     for(let i=0;i<340;i++){
       const hash=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
       const u=hash(i+1),a=hash(i+417)*TAU,rad=Math.sqrt(hash(i+831));
-      const settle=smooth((t-trunkArrival-u*.32)/.93),fringe=i%6===0;
+      const settle=Math.max(initialTrunkReveal(t),smooth((t-trunkArrival-u*.32)/.93)),fringe=i%6===0;
       const taper=.65+.4*u+Math.sin(u*12)*.045,spread=width*(fringe?.68:.44)*taper;
       const center=Math.sin(u*4.4)*width*.055;
       const x=l.cx+center+Math.cos(a)*rad*spread+Math.cos(a)*(1-settle)*width*.7;
