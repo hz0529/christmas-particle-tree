@@ -32,8 +32,14 @@
   const sc=sprite.getContext('2d'),sg=sc.createRadialGradient(16,16,0,16,16,16);
   sg.addColorStop(0,'#fffdf5');sg.addColorStop(.1,'#fff9eb');sg.addColorStop(.28,'rgba(211,232,255,.65)');sg.addColorStop(1,'rgba(157,198,239,0)');
   sc.fillStyle=sg;sc.fillRect(0,0,32,32);
-  const treeTexture=document.createElement('canvas'),auroraTexture=document.createElement('canvas');
+  const treeTexture=document.createElement('canvas'),auroraTexture=document.createElement('canvas'),trunkTexture=document.createElement('canvas');
   function makeTextures(){
+    trunkTexture.width=96;trunkTexture.height=192;
+    const tc=trunkTexture.getContext('2d');
+    tc.save();tc.translate(48,96);tc.scale(23,84);
+    const tg=tc.createRadialGradient(0,.16,0,0,.08,1);
+    tg.addColorStop(0,'rgba(225,209,172,.38)');tg.addColorStop(.24,'rgba(200,187,153,.31)');tg.addColorStop(.55,'rgba(187,184,166,.14)');tg.addColorStop(1,'rgba(180,195,203,0)');
+    tc.fillStyle=tg;tc.fillRect(-1,-1,2,2);tc.restore();
     treeTexture.width=720;treeTexture.height=1060;
     const c=treeTexture.getContext('2d');
     c.clearRect(0,0,720,1060);
@@ -168,7 +174,9 @@
       ctx.save();ctx.beginPath();ctx.rect(l.cx-l.radius*1.1,l.base-l.height,l.radius*2.2,l.height*bloom+5);ctx.clip();ctx.globalAlpha=.9*smooth((t-16.8)/.6);
       ctx.drawImage(treeTexture,l.cx-l.radius*1.04,l.base-l.height,l.radius*2.08,l.height*1.03);ctx.restore();
     }
-    const trunk=ctx.createLinearGradient(l.cx,l.base-36,l.cx,l.base+5);trunk.addColorStop(0,'rgba(255,231,172,0)');trunk.addColorStop(1,`rgba(255,230,167,${.65*form})`);ctx.fillStyle=trunk;ctx.globalAlpha=1;ctx.fillRect(l.cx-3,l.base-36,6,44);
+    const trunkH=l.height*.065,trunkW=l.height*.041;
+    ctx.globalAlpha=form*(.45+.55*Math.max(dim,bloom));
+    ctx.drawImage(trunkTexture,l.cx-trunkW*.5,l.base-trunkH*.78,trunkW,trunkH);
     const ground=ctx.createRadialGradient(l.cx,l.base,1,l.cx,l.base,l.radius*.65);ground.addColorStop(0,`rgba(227,236,248,${.13*form})`);ground.addColorStop(1,'rgba(180,213,244,0)');ctx.fillStyle=ground;ctx.fillRect(l.cx-l.radius,l.base-35,l.radius*2,70);
     const step=detail<.8?2:1;
     for(let i=0;i<particles.length;i+=step){
@@ -201,8 +209,10 @@
   }
   function heartBloom(t,l,bloom){
     const appear=smooth((t-16.05)/1.2);if(!appear)return;
-    const yy=l.base-l.height-17,size=(portrait?13:19)*(1+.025*Math.sin(t*2));
-    for(const p of heartPoints){const a=appear*(p.edge?.9:.5)*(.8+.2*Math.sin(t*2+p.p)**2);glow(l.cx+p.x*size*appear,yy+p.y*size*appear,p.edge?.61:.43,a,true);}
+    const size=Math.min(portrait?9.5:13,l.height*.04)*(1+.025*Math.sin(t*2));
+    let yy=l.base-l.height-size*1.05;
+    if(currentCamera){const shot=currentCamera,minY=18+size*shot.scale;yy=Math.max(yy,(minY-shot.y)/shot.scale);}
+    for(const p of heartPoints){const a=appear*(p.edge?.9:.5)*(.8+.2*Math.sin(t*2+p.p)**2),grain=size*(p.edge?.032:.023);glow(l.cx+p.x*size*appear,yy+p.y*size*appear,grain,a,true);}
     const age=t-16.4;
     if(age>0&&age<2.1&&!reduced){
       const spread=age*age*11,fade=(1-age/2.1)*.65;
