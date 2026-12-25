@@ -174,9 +174,6 @@
       ctx.save();ctx.beginPath();ctx.rect(l.cx-l.radius*1.1,l.base-l.height,l.radius*2.2,l.height*bloom+5);ctx.clip();ctx.globalAlpha=.9*smooth((t-16.8)/.6);
       ctx.drawImage(treeTexture,l.cx-l.radius*1.04,l.base-l.height,l.radius*2.08,l.height*1.03);ctx.restore();
     }
-    const trunkH=l.height*.065,trunkW=l.height*.041;
-    ctx.globalAlpha=form*(.45+.55*Math.max(dim,bloom));
-    ctx.drawImage(trunkTexture,l.cx-trunkW*.5,l.base-trunkH*.78,trunkW,trunkH);
     const ground=ctx.createRadialGradient(l.cx,l.base,1,l.cx,l.base,l.radius*.65);ground.addColorStop(0,`rgba(227,236,248,${.13*form})`);ground.addColorStop(1,'rgba(180,213,244,0)');ctx.fillStyle=ground;ctx.fillRect(l.cx-l.radius,l.base-35,l.radius*2,70);
     const step=detail<.8?2:1;
     for(let i=0;i<particles.length;i+=step){
@@ -189,10 +186,28 @@
       else point(xx,yy,p.size,a,p.gold?'#f3d9a4':'#e8f4ff');
     }
     ribbon(t,l,form);
+    particleTrunk(t,l,form,dim,bloom);
     const tipAlpha=smooth((t-4.3)/1.2)*(1-smooth((t-15.6)/.8));if(tipAlpha>0){const yy=l.base-l.height-14;star(l.cx,yy,portrait?14:21,tipAlpha);star(l.cx,yy,portrait?9:13,tipAlpha*.55,'#fcf2d2');}
     heartBloom(t,l,bloom);
     // The reflection uses the same tree points, with a gently rippling horizontal offset.
     ctx.globalAlpha=.16*form;for(let i=0;i<particles.length;i+=14){const p=particles[i],q=project(p,l,t),yy=l.base+(l.base-q.y)*.25;if(yy>H)continue;point(q.x+Math.sin(yy*.33+t)*4,yy,p.size*1.5,.13*form,p.gold?'#ead19d':'#b4d5ee');}
+    ctx.restore();
+  }
+  function particleTrunk(t,l,form,dim,bloom){
+    const light=form*(.45+.55*Math.max(dim,bloom)),height=l.height*.088,width=l.height*.029;
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=light*.65;
+    ctx.drawImage(trunkTexture,l.cx-width*1.4,l.base-height*.95,width*2.8,height*1.3);
+    for(let i=0;i<230;i++){
+      const u=((i*.61803398875)%1),a=i*2.399963,rad=Math.sqrt((i*.754877666)%1);
+      const fringe=i%5===0,spread=width*(fringe?.85:.42),edge=Math.sin(Math.PI*(.045+u*.91));
+      const x=l.cx+Math.cos(a)*rad*spread*(.55+.45*edge)+Math.sin(t*.7+i)*width*.035;
+      const y=l.base-height*.77+u*height+Math.sin(t*.8+i*.31)*height*.009;
+      const alpha=light*(fringe?.23:.65)*(.55+.45*edge)*(.78+.22*Math.sin(t*1.4+i)**2);
+      const size=Math.max(.36,l.height*(.0007+(i%4)*.00019));
+      point(x,y,size,alpha,i%4?'#e9c885':'#fff0ce');
+      if(i%7===0)glow(x,y,size*.9,alpha*.65,true);
+    }
     ctx.restore();
   }
   function ribbon(t,l,alpha){
